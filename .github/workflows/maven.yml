@@ -1,10 +1,6 @@
-# This workflow will build a Java project with Maven
-# For more information see: https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-maven
 name: Build and Deploy the main branch
 on:
-  push:
-    branches: [ main ]
-
+  push: null
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,11 +11,10 @@ jobs:
       uses: actions/setup-java@v6
       with:
         java-version: '17'
-        distribution: 'oracle-openjdk'
-        cache: 'maven'
+        distribution: oracle-openjdk
+        cache: maven
     - name: Build with Maven
       run: mvn --batch-mode --update-snapshots verify
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -30,12 +25,13 @@ jobs:
       uses: actions/setup-java@v6
       with:
         java-version: '17'
-        distribution: 'oracle-openjdk'
-        cache: 'maven'
+        distribution: oracle-openjdk
+        cache: maven
     - name: Create Maven settings.xml
       uses: s4u/maven-settings-action@v4.1.0
       with:
         githubServer: false
-        servers: '[{"id": "central", "username": "${{ secrets.CENTRAL_USERNAME }}", "password": "${{ secrets.CENTRAL_TOKEN }}"}]'
+        servers: '[{"id": "central", "username": "${{ secrets.CENTRAL_USERNAME }}", "password": "${{ secrets.CENTRAL_TOKEN
+          }}"}]'
     - name: Deploy with Maven
       run: mvn deploy -DskipTests
